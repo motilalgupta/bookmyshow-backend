@@ -76,10 +76,11 @@ public class MovieService {
         return mapToDto(updatedMovie);
     }
 
-    public void deleteMovie(Long id){
+    public Void deleteMovie(Long id){
         Movie movie = movieRepository.findById(id)
                 .orElseThrow(()-> new ResourceNotFoundException("Movie not found with this id: "+id));
         movieRepository.delete(movie);
+        return null;
     }
 
     private MovieDto mapToDto(Movie movie){
@@ -109,4 +110,5 @@ public class MovieService {
 
         return movie;
     }
+
 }
